@@ -46,10 +46,10 @@ export function SnowfallBubbles() {
       x: Math.random() * width,
       y: Math.random() * height,
       radius: 1.8 + Math.random() * 3.0,
-      speedY: 1.1 + Math.random() * 1.3,
+      speedY: 0.55 + Math.random() * 0.7,
       driftPhase: Math.random() * Math.PI * 2,
-      driftSpeed: 0.016 + Math.random() * 0.02,
-      driftAmplitude: 0.75 + Math.random() * 0.9,
+      driftSpeed: 0.01 + Math.random() * 0.014,
+      driftAmplitude: 0.5 + Math.random() * 0.65,
       opacity: 0.38 + Math.random() * 0.45,
     }));
 
