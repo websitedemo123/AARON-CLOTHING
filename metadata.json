@@ -1,0 +1,6 @@
+{
+  "name": "Aaron Clothing",
+  "description": "Contemporary denim, winter outerwear, and heritage festive fashion storefront.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
