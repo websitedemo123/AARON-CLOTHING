@@ -113,18 +113,19 @@ export function ProductDetailModal({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto bg-white shadow-2xl"
+        className="relative w-full max-w-5xl bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Close product details"
-          className="sticky top-3 float-right mr-3 mt-3 z-20 w-10 h-10 flex items-center justify-center bg-white/95 hover:bg-neutral-100 text-neutral-800 border border-neutral-200 transition-colors"
+          className="absolute top-3 right-3 z-30 w-10 h-10 flex items-center justify-center bg-white/95 hover:bg-neutral-100 text-neutral-800 border border-neutral-200 transition-colors"
         >
           <X className="w-5 h-5" />
         </button>
 
+        <div className="max-h-[92vh] overflow-y-auto">
         {/* Primary Split */}
         <div className="grid grid-cols-1 md:grid-cols-12">
           {/* Left: Product Visual */}
@@ -535,6 +536,7 @@ export function ProductDetailModal({
               </div>
             )}
           </div>
+        </div>
         </div>
       </div>
     </div>
