@@ -256,12 +256,12 @@ export function CollectionPage({
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14 max-w-5xl mx-auto">
+          <div className="grid grid-cols-2 gap-x-3.5 sm:gap-x-8 md:gap-x-10 gap-y-8 sm:gap-y-12 md:gap-y-14 max-w-5xl mx-auto">
             {filteredProducts.map((product) => {
               const isSaved = wishlistIds.includes(product.id);
               return (
                 <article key={product.id} className="group flex flex-col">
-                  <div className="relative aspect-[3/4] bg-[#EFEFF1] overflow-hidden mb-4">
+                  <div className="relative aspect-[3/4] bg-[#EFEFF1] overflow-hidden mb-2.5 sm:mb-4">
                     <button
                       type="button"
                       onClick={() => onOpenProduct(product)}
@@ -287,19 +287,19 @@ export function CollectionPage({
                           ? `Remove ${product.title} from wishlist`
                           : `Save ${product.title} to wishlist`
                       }
-                      className={`absolute top-3 right-3 w-10 h-10 flex items-center justify-center bg-white/90 hover:bg-white transition-colors shadow-sm ${
+                      className={`absolute top-2 right-2 sm:top-3 sm:right-3 w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center bg-white/90 hover:bg-white transition-colors shadow-sm ${
                         isSaved ? 'text-[#C86D51]' : 'text-neutral-700'
                       }`}
                     >
                       <Heart
-                        className="w-4 h-4"
+                        className="w-3.5 h-3.5 sm:w-4 sm:h-4"
                         fill={isSaved ? 'currentColor' : 'none'}
                         strokeWidth={1.75}
                       />
                     </button>
 
-                    {/* Hover Quick Size Add Bar */}
-                    <div className="absolute inset-x-3 bottom-3 bg-white/95 backdrop-blur-[2px] p-2.5 shadow-sm opacity-100 md:opacity-0 md:translate-y-1 md:group-hover:opacity-100 md:group-hover:translate-y-0 focus-within:opacity-100 focus-within:translate-y-0 transition-all duration-150">
+                    {/* Hover Quick Size Add Bar (desktop/tablet) */}
+                    <div className="hidden md:block absolute inset-x-3 bottom-3 bg-white/95 backdrop-blur-[2px] p-2.5 shadow-sm opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 focus-within:opacity-100 focus-within:translate-y-0 transition-all duration-150">
                       <div className="flex items-center justify-between gap-2 mb-2">
                         <span className="text-[10px] font-semibold tracking-[0.12em] uppercase text-neutral-500">
                           Quick Add Size
@@ -329,20 +329,20 @@ export function CollectionPage({
                   </div>
 
                   {/* Clean Metadata & Centered/Clean Title + Price */}
-                  <div className="text-center px-2">
-                    <div className="flex items-center justify-center gap-2 text-[11px] text-neutral-500 uppercase tracking-[0.08em] mb-1">
+                  <div className="text-center px-1 sm:px-2">
+                    <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-[10px] sm:text-[11px] text-neutral-500 uppercase tracking-[0.06em] sm:tracking-[0.08em] mb-1">
                       <span>{product.styleCode}</span>
                       <span aria-hidden="true">·</span>
-                      <span className="inline-flex items-center gap-1.5">
+                      <span className="inline-flex items-center gap-1 sm:gap-1.5">
                         <span
-                          className="w-2.5 h-2.5 rounded-full border border-black/15 inline-block"
+                          className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full border border-black/15 inline-block"
                           style={{ backgroundColor: product.colorway.hex }}
                           aria-hidden="true"
                         />
                         {product.colorway.name}
                       </span>
                     </div>
-                    <h3 className="text-[15px] font-semibold text-neutral-900 group-hover:text-[#C86D51] transition-colors">
+                    <h3 className="text-[13px] sm:text-[15px] leading-snug font-semibold text-neutral-900 group-hover:text-[#C86D51] transition-colors">
                       <button
                         type="button"
                         onClick={() => onOpenProduct(product)}
@@ -351,7 +351,7 @@ export function CollectionPage({
                         {product.title}
                       </button>
                     </h3>
-                    <p className="text-sm font-medium text-[#D16C50] tabular-nums mt-1">
+                    <p className="text-xs sm:text-sm font-medium text-[#D16C50] tabular-nums mt-1">
                       {formatBDT(product.price)}
                     </p>
                   </div>

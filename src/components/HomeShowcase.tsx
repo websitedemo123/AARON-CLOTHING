@@ -30,7 +30,16 @@ export function HomeShowcase({
   }, []);
 
   const featuredProducts = PRODUCTS.filter((p) =>
-    ['dx-mwj803a', 'az-alz1601', 'dx-mwj803b', 'in-501'].includes(p.id)
+    [
+      'dx-mwj803a',
+      'az-alz1601',
+      'dx-mwj804',
+      'in-502',
+      'im-402',
+      'az-alz1603',
+      'ee-701',
+      'ee-702',
+    ].includes(p.id)
   );
 
   const currentSlide = HERO_SLIDES[activeSlide];
@@ -180,7 +189,7 @@ export function HomeShowcase({
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6 lg:gap-8">
           {featuredProducts.map((product) => (
             <button
               key={product.id}
@@ -188,7 +197,7 @@ export function HomeShowcase({
               onClick={() => onOpenProduct(product)}
               className="group text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C86D51]"
             >
-              <div className="relative aspect-[3/4] bg-[#EFEFF1] overflow-hidden mb-3.5">
+              <div className="relative aspect-[3/4] bg-[#EFEFF1] overflow-hidden mb-2.5 sm:mb-3.5">
                 <LookbookImage
                   src={product.image}
                   alt={product.title}
@@ -198,13 +207,13 @@ export function HomeShowcase({
                   className="w-full h-full transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                 />
               </div>
-              <p className="text-[11px] font-medium tracking-[0.1em] uppercase text-neutral-500 mb-1">
+              <p className="text-[10px] sm:text-[11px] font-medium tracking-[0.08em] sm:tracking-[0.1em] uppercase text-neutral-500 mb-0.5 sm:mb-1 truncate">
                 {product.collection} · {product.styleCode}
               </p>
-              <h3 className="text-[15px] font-semibold text-neutral-900 group-hover:text-[#C86D51] transition-colors truncate">
+              <h3 className="text-[13px] sm:text-[15px] font-semibold text-neutral-900 group-hover:text-[#C86D51] transition-colors truncate">
                 {product.title}
               </h3>
-              <p className="text-sm font-medium text-neutral-700 tabular-nums mt-1">
+              <p className="text-xs sm:text-sm font-medium text-neutral-700 tabular-nums mt-1">
                 {formatBDT(product.price)}
               </p>
             </button>
